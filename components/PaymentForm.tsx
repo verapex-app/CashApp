@@ -224,6 +224,13 @@ export default function PaymentForm({
                 value={invoiceData.invoice.toUpperCase()}
                 size={220}
                 includeMargin={false}
+                level="M"
+                imageSettings={{
+                  src: "/lightning-mark.svg",
+                  height: 44,
+                  width: 44,
+                  excavate: true,
+                }}
               />
             </div>
 
@@ -233,6 +240,15 @@ export default function PaymentForm({
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
+
+            <a
+              className="cashapp-btn"
+              href={`https://cash.app/launch/lightning/${invoiceData.invoice}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Cash App
+            </a>
 
             <div className="status-text">
               {status === "pending" && (

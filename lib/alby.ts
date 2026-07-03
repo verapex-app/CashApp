@@ -1,5 +1,6 @@
 import { nwc } from "@getalby/sdk";
 const { NWCClient } = nwc;
+type NWCClient = InstanceType<typeof NWCClient>;
 
 let cachedClient: NWCClient | null = null;
 
