@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
-import { Shield } from "lucide-react";
+import { Shield, Lock, LoaderCircle, CircleDollarSign } from "lucide-react";
 import lightningLogo from "@/app/assets/cashapplogo.png";
 import verifiedBadge from "@/app/assets/verifiedbadge.png";
 
@@ -203,15 +203,9 @@ export default function PaymentForm({
           </div>
           <div className="pp-profile-name">
             {username}
-            <Image
-              src={verifiedBadge}
-              alt="Verified"
-              width={18}
-              height={18}
-              className="pp-check-badge-img"
-            />
+            
           </div>
-          <div className="pp-profile-sub">${username} • Bitcoin Lightning</div>
+          <div className="pp-profile-sub">${username} • Joined 2023</div>
 
           <div className="pp-divider" />
 
@@ -226,7 +220,7 @@ export default function PaymentForm({
               />
             </div>
             <div className="pp-method-info">
-              <div className="pp-method-title">Lightning Network</div>
+              <div className="pp-method-title">CashApp</div>
               <div className="pp-method-sub">Instant</div>
             </div>
             <span className="pp-method-tag">Instant</span>
@@ -236,7 +230,7 @@ export default function PaymentForm({
         {!invoiceData && (
           <>
             <div className="pp-amount-box">
-              <div className="pp-amount-label">💲 Select amount</div>
+              <div className="pp-amount-label"><CircleDollarSign size={14}/> Select amount</div>
 
               <div className="pp-amount-grid">
                 {PRIMARY_PRESETS.map((preset) => (
@@ -310,12 +304,12 @@ export default function PaymentForm({
               {loading ? (
                 "Creating invoice..."
               ) : (
-                <>🔒 Pay Now →</>
+                <><Lock size={14}/> Pay Now →</>
               )}
             </button>
 
             <div className="pp-footer">
-              ⚡ Powered by <strong>Lightning</strong>
+              <LoaderCircle size={14}/> Powered by <strong>CashApp</strong>
             </div>
           </>
         )}
