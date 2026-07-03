@@ -1,0 +1,2 @@
+- [Getalby SDK NWC usage](getalby-sdk-nwc.md) — @getalby/sdk exports NWCClient under a `nwc` namespace, not as a top-level named export.
+- [Next.js version security block](nextjs-security-block.md) — Replit's package firewall blocks some Next.js patch versions (e.g. 14.2.5) as vulnerable; pick the latest patched version.

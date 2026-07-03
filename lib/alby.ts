@@ -1,4 +1,5 @@
-import { NWCClient } from "@getalby/sdk";
+import { nwc } from "@getalby/sdk";
+const { NWCClient } = nwc;
 
 let cachedClient: NWCClient | null = null;
 
