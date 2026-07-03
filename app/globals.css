@@ -485,8 +485,6 @@ a {
 .pp-method-icon {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f7931a 0%, #ffb648 100%);
   display: flex;
   align-items: center;
   justify-content: center;
