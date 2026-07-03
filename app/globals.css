@@ -375,6 +375,26 @@ a {
   flex-shrink: 0;
 }
 
+.pp-check-badge-img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.pp-avatar-badge-img {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #fff;
+  object-fit: contain;
+}
+
+.pp-method-logo {
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 .pp-secure-pill {
   display: inline-flex;
   align-items: center;

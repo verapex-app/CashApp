@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
+import { Shield } from "lucide-react";
+import lightningLogo from "@/app/assets/cashapplogo.png";
+import verifiedBadge from "@/app/assets/verifiedbadge.png";
 
 const PRIMARY_PRESETS = [10, 25, 49.99];
 const MORE_PRESETS = [5, 50, 100];
@@ -166,9 +170,17 @@ export default function PaymentForm({
         <div className="pp-header">
           <h1 className="pp-header-title">
             Pay <span className="pp-username">{username}</span>
-            <span className="pp-check-badge">✓</span>
+            <Image
+              src={verifiedBadge}
+              alt="Verified"
+              width={20}
+              height={20}
+              className="pp-check-badge-img"
+            />
           </h1>
-          <span className="pp-secure-pill">🛡️ Secure Payment</span>
+          <span className="pp-secure-pill">
+            <Shield size={14} /> Secure Payment
+          </span>
         </div>
 
         <div className="pp-profile-card">
@@ -181,18 +193,38 @@ export default function PaymentForm({
             >
               {initial}
             </div>
-            <div className="pp-avatar-badge">✓</div>
+            <Image
+              src={verifiedBadge}
+              alt="Verified"
+              width={22}
+              height={22}
+              className="pp-avatar-badge-img"
+            />
           </div>
           <div className="pp-profile-name">
             {username}
-            <span className="pp-check-badge">✓</span>
+            <Image
+              src={verifiedBadge}
+              alt="Verified"
+              width={18}
+              height={18}
+              className="pp-check-badge-img"
+            />
           </div>
           <div className="pp-profile-sub">${username} • Bitcoin Lightning</div>
 
           <div className="pp-divider" />
 
           <div className="pp-method-row">
-            <div className="pp-method-icon">⚡</div>
+            <div className="pp-method-icon">
+              <Image
+                src={lightningLogo}
+                alt="Lightning Network"
+                width={32}
+                height={32}
+                className="pp-method-logo"
+              />
+            </div>
             <div className="pp-method-info">
               <div className="pp-method-title">Lightning Network</div>
               <div className="pp-method-sub">Instant</div>
