@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
 import { Shield, Lock, LoaderCircle, CircleDollarSign } from "lucide-react";
-import lightningLogo from "@/app/assets/cashapplogo.png";
+import cashAppLogo from "@/app/assets/cashapplogo.png";
 import verifiedBadge from "@/app/assets/verifiedbadge.png";
 
 const PRIMARY_PRESETS = [10, 25, 49.99];
@@ -166,7 +166,7 @@ export default function PaymentForm({
 
   return (
     <div className="min-h-screen flex items-start justify-center px-5 py-10">
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-[420px] bg-white rounded-[24px] shadow-[0_10px_40px_rgba(16,24,20,0.08)] px-5 py-6">
         <div className="text-center mb-4">
           <h1 className="text-[26px] font-extrabold text-[#16181d] flex items-center justify-center gap-1.5 mb-3">
             Pay <span className="text-[#22c55e]">{username}</span>
@@ -183,7 +183,7 @@ export default function PaymentForm({
           </span>
         </div>
 
-        <div className="bg-white border border-[#e9ebe9] rounded-[18px] px-5 py-[22px] mt-[18px] text-center">
+        <div className="border border-[#e9ebe9] rounded-[18px] px-5 py-[22px] mt-[18px] text-center">
           <div className="relative w-[84px] h-[84px] mx-auto mb-3">
             <div
               className="w-[84px] h-[84px] rounded-full flex items-center justify-center text-[32px] font-bold text-white"
@@ -205,7 +205,7 @@ export default function PaymentForm({
             {username}
           </div>
           <div className="text-[13px] text-[#8a9089] mb-4">
-            ${username} • Bitcoin Lightning
+            ${username} • CashApp
           </div>
 
           <div className="h-px bg-[#edefec] mb-4" />
@@ -213,8 +213,8 @@ export default function PaymentForm({
           <div className="flex items-center gap-3 text-left">
             <div className="w-[42px] h-[42px] flex items-center justify-center text-xl flex-shrink-0">
               <Image
-                src={lightningLogo}
-                alt="Lightning Network"
+                src={cashAppLogo}
+                alt="CashApp"
                 width={32}
                 height={32}
                 className="w-8 h-8 object-contain rounded-lg"
@@ -222,7 +222,7 @@ export default function PaymentForm({
             </div>
             <div className="flex-1">
               <div className="text-[15px] font-bold text-[#16181d]">
-                Lightning Network
+                CashApp
               </div>
               <div className="text-[12.5px] text-[#8a9089]">Instant</div>
             </div>
@@ -333,13 +333,13 @@ export default function PaymentForm({
 
             <div className="flex items-center justify-center gap-1.5 mt-5 text-[12.5px] text-[#9aa19a]">
               <LoaderCircle size={14} /> Powered by{" "}
-              <strong className="text-[#16181d]">Lightning</strong>
+              <strong className="text-[#16181d]">CashApp</strong>
             </div>
           </>
         )}
 
         {invoiceData && (
-          <div className="bg-white border border-[#e9ebe9] rounded-[18px] px-5 py-6 mt-[18px] text-center">
+          <div className="border border-[#e9ebe9] rounded-[18px] px-5 py-6 mt-[18px] text-center">
             <div className="mb-4">
               <div className="text-[28px] font-bold mb-0.5">
                 ${invoiceData.amountUSD.toFixed(2)}

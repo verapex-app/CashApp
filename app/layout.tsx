@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lightning Payment",
-  description: "Send a Bitcoin Lightning payment.",
+  title: "CashApp Payment",
+  description: "Send a CashApp payment.",
 };
 
 export default function RootLayout({
