@@ -1,0 +1,284 @@
+Build a simple Lightning payment link app like OneSend Cash.
+
+The customer should enter an amount in USD, but the backend should convert USD to sats and create a Lightning invoice through my Alby Hub wallet.
+
+Tech Stack
+
+* Next.js App Router
+* TypeScript
+* Alby Hub / Nostr Wallet Connect
+* @getalby/sdk
+* Replit Secrets
+* QR code display
+
+Important Goal
+
+Create a simple personal payment page where anyone can send me money through Bitcoin Lightning.
+
+This is not a wallet app.
+
+Do not create:
+
+* user accounts
+* user balances
+* withdrawals
+* cashouts
+* deposits
+* custodial wallets
+* admin dashboards
+
+All payments go directly to my Alby Hub wallet.
+
+Environment Variables
+
+Use Replit Secrets:
+
+NWC_URL=
+
+Never expose NWC_URL to the frontend.
+
+Install Dependencies
+
+npm install @getalby/sdk qrcode.react
+
+Required Pages
+
+app/[username]/page.tsx
+app/payment/success/page.tsx
+app/payment/failed/page.tsx
+
+Required API Routes
+
+app/api/invoice/create/route.ts
+app/api/invoice/check/route.ts
+app/api/rates/btc-usd/route.ts
+
+Payment Page: /[username]
+
+Example:
+
+/james
+
+Show a clean mobile-friendly page:
+
+Pay James
+Amount in USD
+[$10.00]
+Optional note
+[Thanks]
+[Pay with Lightning]
+
+Also support preset URL amounts:
+
+/james?amount=10
+/james?amount=25
+/james?amount=49.99
+
+If amount exists in the URL, prefill the USD amount input.
+
+Frontend Behavior
+
+When the user clicks Pay with Lightning:
+
+1. Validate USD amount is greater than 0.
+2. Call /api/invoice/create.
+3. Backend converts USD to sats.
+4. Backend creates Lightning invoice.
+5. Show:
+    * USD amount
+    * sats amount
+    * Lightning invoice text
+    * QR code
+    * copy invoice button
+    * status text: “Waiting for payment…”
+
+After invoice is created:
+
+* Poll /api/invoice/check every 5 seconds.
+* If paid, redirect to:
+
+/payment/success?username=james&amount=10
+
+* If failed or expired, redirect to:
+
+/payment/failed?username=james&amount=10
+
+API Route: POST /api/invoice/create
+
+Input:
+
+{
+  username: string;
+  amountUSD: number;
+  note?: string;
+}
+
+Validation:
+
+* username is required.
+* amountUSD must be greater than 0.
+* Reject invalid numbers, negative numbers, zero, NaN, or extremely large amounts.
+* Sanitize note.
+
+Backend behavior:
+
+1. Read process.env.NWC_URL.
+2. Fetch current BTC/USD price.
+3. Convert USD to sats:
+
+const btcAmount = amountUSD / btcUsdPrice;
+const amountSats = Math.round(btcAmount * 100_000_000);
+
+4. Ensure amountSats >= 1.
+5. Create Lightning invoice through Alby NWC.
+6. Invoice description should be:
+
+Payment to {username}: {note}
+
+If no note:
+
+Payment to {username}
+
+7. Return:
+
+{
+  invoice: string;
+  paymentHash: string;
+  amountUSD: number;
+  amountSats: number;
+  btcUsdPrice: number;
+}
+
+Never return wallet secrets.
+
+API Route: POST /api/invoice/check
+
+Input:
+
+{
+  invoice: string;
+  paymentHash: string;
+}
+
+Backend behavior:
+
+* Use Alby NWC only on the server.
+* Check if invoice is settled.
+* Never trust the frontend to say payment is paid.
+* Return:
+
+{
+  status: "pending" | "paid" | "failed" | "expired"
+}
+
+API Route: GET /api/rates/btc-usd
+
+Return the current BTC/USD rate.
+
+Use CoinGecko simple price API:
+
+https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd
+
+Return:
+
+{
+  btcUsdPrice: number
+}
+
+If CoinGecko fails, return a clear JSON error.
+
+Alby / NWC Helper
+
+Create:
+
+lib/alby.ts
+
+It should:
+
+* Read process.env.NWC_URL.
+* Throw a clear error if missing.
+* Create invoice with Alby Hub / Nostr Wallet Connect.
+* Lookup invoice status.
+* Keep all wallet logic server-side only.
+
+Use the current @getalby/sdk API. If the exact function names differ, inspect the installed SDK types and adapt.
+
+Success Page
+
+Route:
+
+/payment/success
+
+Show:
+
+Payment received. Thank you!
+
+Also show:
+
+* username
+* USD amount if available
+
+Failed Page
+
+Route:
+
+/payment/failed
+
+Show:
+
+Payment failed or expired. Please try again.
+
+Add a retry link back to:
+
+/{username}?amount={amount}
+
+Security Rules
+
+Strictly follow these:
+
+* Never expose NWC_URL to frontend.
+* Never mark payment as paid from frontend.
+* Backend must verify payment through Alby/NWC.
+* No user wallet features.
+* No balances.
+* No withdrawals.
+* No cashouts.
+* No deposits.
+* No admin dashboard.
+* Validate amount server-side.
+* Sanitize note.
+* Do not store or expose unnecessary wallet data.
+
+Design
+
+Make the app simple, clean, modern, and mobile-friendly.
+
+Style should feel like a personal payment link page:
+
+* centered card
+* large title
+* USD amount input
+* note input
+* clear Lightning payment button
+* QR code display
+* copy invoice button
+* payment status text
+
+Acceptance Criteria
+
+The finished app must:
+
+1. Run successfully on Replit.
+2. Use NWC_URL from Replit Secrets.
+3. Let a user visit /james.
+4. Let the user enter a USD amount.
+5. Convert USD to sats on the backend.
+6. Create a Lightning invoice through Alby Hub.
+7. Display the invoice and QR code.
+8. Poll payment status every 5 seconds.
+9. Redirect to success when paid.
+10. Redirect to failed when expired or failed.
+11. Never expose wallet secrets.
+12. Never create wallet, balance, cashout, or withdrawal features.
+
+Build the complete working app now.
