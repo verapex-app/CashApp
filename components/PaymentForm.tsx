@@ -4,8 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 
-const PRESET_AMOUNTS = [10, 25, 49.99];
+const PRIMARY_PRESETS = [10, 25, 49.99];
+const MORE_PRESETS = [5, 50, 100];
 const POLL_INTERVAL_MS = 5000;
+
+const AVATAR_COLORS = [
+  ["#22c55e", "#16a34a"],
+  ["#0ea5e9", "#0369a1"],
+  ["#a855f7", "#7e22ce"],
+  ["#f97316", "#c2410c"],
+  ["#ef4444", "#b91c1c"],
+];
+
+function getAvatarGradient(username: string) {
+  const index =
+    username
+      .split("")
+      .reduce((sum, char) => sum + char.charCodeAt(0), 0) %
+    AVATAR_COLORS.length;
+  return AVATAR_COLORS[index];
+}
 
 interface InvoiceData {
   invoice: string;
@@ -27,6 +45,7 @@ export default function PaymentForm({
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const [invoiceData, setInvoiceData] = useState<InvoiceData | null>(null);
   const [status, setStatus] = useState<
     "pending" | "paid" | "failed" | "expired" | null
@@ -42,9 +61,11 @@ export default function PaymentForm({
     };
   }, []);
 
-  const activePreset = PRESET_AMOUNTS.find(
-    (preset) => preset.toFixed(2) === Number(amount || 0).toFixed(2)
-  );
+  const isPresetActive = (preset: number) =>
+    Number(amount || 0).toFixed(2) === preset.toFixed(2);
+
+  const [gradientFrom, gradientTo] = getAvatarGradient(username);
+  const initial = username.charAt(0).toUpperCase();
 
   async function handlePay() {
     setError(null);
@@ -140,78 +161,135 @@ export default function PaymentForm({
   }
 
   return (
-    <div className="page">
-      <div className="card">
-        <div className="bolt">⚡</div>
-        <h1 className="title">Pay {username}</h1>
-        <p className="subtitle">Send a Bitcoin Lightning payment</p>
+    <div className="pp-page">
+      <div className="pp-shell">
+        <div className="pp-header">
+          <h1 className="pp-header-title">
+            Pay <span className="pp-username">{username}</span>
+            <span className="pp-check-badge">✓</span>
+          </h1>
+          <span className="pp-secure-pill">🛡️ Secure Payment</span>
+        </div>
+
+        <div className="pp-profile-card">
+          <div className="pp-avatar-wrap">
+            <div
+              className="pp-avatar"
+              style={{
+                background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)`,
+              }}
+            >
+              {initial}
+            </div>
+            <div className="pp-avatar-badge">✓</div>
+          </div>
+          <div className="pp-profile-name">
+            {username}
+            <span className="pp-check-badge">✓</span>
+          </div>
+          <div className="pp-profile-sub">${username} • Bitcoin Lightning</div>
+
+          <div className="pp-divider" />
+
+          <div className="pp-method-row">
+            <div className="pp-method-icon">⚡</div>
+            <div className="pp-method-info">
+              <div className="pp-method-title">Lightning Network</div>
+              <div className="pp-method-sub">Instant</div>
+            </div>
+            <span className="pp-method-tag">Instant</span>
+          </div>
+        </div>
 
         {!invoiceData && (
           <>
-            <div className="field">
-              <label className="label" htmlFor="amount">
-                Amount in USD
-              </label>
-              <div className="amount-input-wrap">
-                <span className="amount-prefix">$</span>
+            <div className="pp-amount-box">
+              <div className="pp-amount-label">💲 Select amount</div>
+
+              <div className="pp-amount-grid">
+                {PRIMARY_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={`pp-amount-pill${
+                      isPresetActive(preset) ? " active" : ""
+                    }`}
+                    onClick={() => setAmount(preset.toString())}
+                  >
+                    ${preset % 1 === 0 ? preset : preset.toFixed(2)}
+                  </button>
+                ))}
+              </div>
+
+              {showMore && (
+                <div className="pp-amount-grid">
+                  {MORE_PRESETS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      className={`pp-amount-pill${
+                        isPresetActive(preset) ? " active" : ""
+                      }`}
+                      onClick={() => setAmount(preset.toString())}
+                    >
+                      ${preset % 1 === 0 ? preset : preset.toFixed(2)}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="pp-more-btn"
+                onClick={() => setShowMore((prev) => !prev)}
+              >
+                {showMore ? "Show fewer amounts ▴" : "Show more amounts ▾"}
+              </button>
+
+              <div className="pp-custom-input-wrap">
+                <span className="pp-dollar">$</span>
                 <input
-                  id="amount"
-                  className="amount-input"
+                  className="pp-custom-input"
                   type="number"
                   min="0"
                   step="0.01"
                   inputMode="decimal"
-                  placeholder="10.00"
+                  placeholder="Custom amount"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                 />
               </div>
             </div>
 
-            <div className="preset-row">
-              {PRESET_AMOUNTS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  className={`preset-btn${
-                    activePreset === preset ? " active" : ""
-                  }`}
-                  onClick={() => setAmount(preset.toString())}
-                >
-                  ${preset % 1 === 0 ? preset : preset.toFixed(2)}
-                </button>
-              ))}
-            </div>
-
-            <div className="field">
-              <label className="label" htmlFor="note">
-                Optional note
-              </label>
+            <div className="pp-note-field">
               <input
-                id="note"
-                className="text-input"
+                className="pp-note-input"
                 type="text"
-                placeholder="Thanks"
+                placeholder="Add a note (optional)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 maxLength={200}
               />
             </div>
 
-            {error && <p className="error-text">{error}</p>}
+            {error && <p className="pp-error">{error}</p>}
 
-            <button
-              className="pay-btn"
-              onClick={handlePay}
-              disabled={loading}
-            >
-              {loading ? "Creating invoice..." : "⚡ Pay with Lightning"}
+            <button className="pp-pay-btn" onClick={handlePay} disabled={loading}>
+              {loading ? (
+                "Creating invoice..."
+              ) : (
+                <>🔒 Pay Now →</>
+              )}
             </button>
+
+            <div className="pp-footer">
+              ⚡ Powered by <strong>Lightning</strong>
+            </div>
           </>
         )}
 
         {invoiceData && (
-          <div className="invoice-section">
+          <div className="pp-invoice-card">
             <div className="amount-summary">
               <div className="usd">${invoiceData.amountUSD.toFixed(2)}</div>
               <div className="sats">
