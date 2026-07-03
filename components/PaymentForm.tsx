@@ -165,28 +165,28 @@ export default function PaymentForm({
   }
 
   return (
-    <div className="pp-page">
-      <div className="pp-shell">
-        <div className="pp-header">
-          <h1 className="pp-header-title">
-            Pay <span className="pp-username">{username}</span>
+    <div className="min-h-screen flex items-start justify-center px-5 py-10">
+      <div className="w-full max-w-[420px]">
+        <div className="text-center mb-4">
+          <h1 className="text-[26px] font-extrabold text-[#16181d] flex items-center justify-center gap-1.5 mb-3">
+            Pay <span className="text-[#22c55e]">{username}</span>
             <Image
               src={verifiedBadge}
               alt="Verified"
               width={20}
               height={20}
-              className="pp-check-badge-img"
+              className="flex-shrink-0 w-5 h-5 object-contain"
             />
           </h1>
-          <span className="pp-secure-pill">
+          <span className="inline-flex items-center gap-1.5 px-4 py-[7px] rounded-full bg-[#e8f8ee] text-[#16a34a] text-[13px] font-semibold">
             <Shield size={14} /> Secure Payment
           </span>
         </div>
 
-        <div className="pp-profile-card">
-          <div className="pp-avatar-wrap">
+        <div className="bg-white border border-[#e9ebe9] rounded-[18px] px-5 py-[22px] mt-[18px] text-center">
+          <div className="relative w-[84px] h-[84px] mx-auto mb-3">
             <div
-              className="pp-avatar"
+              className="w-[84px] h-[84px] rounded-full flex items-center justify-center text-[32px] font-bold text-white"
               style={{
                 background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)`,
               }}
@@ -198,47 +198,56 @@ export default function PaymentForm({
               alt="Verified"
               width={22}
               height={22}
-              className="pp-avatar-badge-img"
+              className="absolute bottom-0.5 right-0.5 w-[22px] h-[22px] rounded-full bg-white border-2 border-white object-contain"
             />
           </div>
-          <div className="pp-profile-name">
+          <div className="flex items-center justify-center gap-1.5 text-[19px] font-bold text-[#16181d] mb-1">
             {username}
-            
           </div>
-          <div className="pp-profile-sub">${username} • Joined 2023</div>
+          <div className="text-[13px] text-[#8a9089] mb-4">
+            ${username} • Bitcoin Lightning
+          </div>
 
-          <div className="pp-divider" />
+          <div className="h-px bg-[#edefec] mb-4" />
 
-          <div className="pp-method-row">
-            <div className="pp-method-icon">
+          <div className="flex items-center gap-3 text-left">
+            <div className="w-[42px] h-[42px] flex items-center justify-center text-xl flex-shrink-0">
               <Image
                 src={lightningLogo}
                 alt="Lightning Network"
                 width={32}
                 height={32}
-                className="pp-method-logo"
+                className="w-8 h-8 object-contain rounded-lg"
               />
             </div>
-            <div className="pp-method-info">
-              <div className="pp-method-title">CashApp</div>
-              <div className="pp-method-sub">Instant</div>
+            <div className="flex-1">
+              <div className="text-[15px] font-bold text-[#16181d]">
+                Lightning Network
+              </div>
+              <div className="text-[12.5px] text-[#8a9089]">Instant</div>
             </div>
-            <span className="pp-method-tag">Instant</span>
+            <span className="text-xs font-bold text-[#16a34a] bg-[#e8f8ee] px-3 py-[5px] rounded-full">
+              Instant
+            </span>
           </div>
         </div>
 
         {!invoiceData && (
           <>
-            <div className="pp-amount-box">
-              <div className="pp-amount-label"><CircleDollarSign size={14}/> Select amount</div>
+            <div className="bg-[#e8f8ee] rounded-[18px] px-4 py-[18px] mt-[18px]">
+              <div className="flex items-center gap-1.5 text-[12.5px] font-extrabold tracking-wide text-[#16a34a] uppercase mb-3.5">
+                <CircleDollarSign size={14} /> Select amount
+              </div>
 
-              <div className="pp-amount-grid">
+              <div className="grid grid-cols-3 gap-2.5 mb-3">
                 {PRIMARY_PRESETS.map((preset) => (
                   <button
                     key={preset}
                     type="button"
-                    className={`pp-amount-pill${
-                      isPresetActive(preset) ? " active" : ""
+                    className={`py-3.5 rounded-full border-none text-base font-bold cursor-pointer transition-colors ${
+                      isPresetActive(preset)
+                        ? "bg-[#22c55e] text-white"
+                        : "bg-white text-[#16181d] hover:bg-[#dff5e6]"
                     }`}
                     onClick={() => setAmount(preset.toString())}
                   >
@@ -248,13 +257,15 @@ export default function PaymentForm({
               </div>
 
               {showMore && (
-                <div className="pp-amount-grid">
+                <div className="grid grid-cols-3 gap-2.5 mb-3">
                   {MORE_PRESETS.map((preset) => (
                     <button
                       key={preset}
                       type="button"
-                      className={`pp-amount-pill${
-                        isPresetActive(preset) ? " active" : ""
+                      className={`py-3.5 rounded-full border-none text-base font-bold cursor-pointer transition-colors ${
+                        isPresetActive(preset)
+                          ? "bg-[#22c55e] text-white"
+                          : "bg-white text-[#16181d] hover:bg-[#dff5e6]"
                       }`}
                       onClick={() => setAmount(preset.toString())}
                     >
@@ -266,16 +277,18 @@ export default function PaymentForm({
 
               <button
                 type="button"
-                className="pp-more-btn"
+                className="w-full py-[13px] rounded-full border-none bg-[#dcf3e3] text-[#16a34a] text-sm font-bold cursor-pointer mb-3 hover:bg-[#cfeed9]"
                 onClick={() => setShowMore((prev) => !prev)}
               >
                 {showMore ? "Show fewer amounts ▴" : "Show more amounts ▾"}
               </button>
 
-              <div className="pp-custom-input-wrap">
-                <span className="pp-dollar">$</span>
+              <div className="relative">
+                <span className="absolute left-[18px] top-1/2 -translate-y-1/2 text-[15px] font-semibold text-[#8a9089]">
+                  $
+                </span>
                 <input
-                  className="pp-custom-input"
+                  className="w-full py-[15px] pr-[18px] pl-8 rounded-full border-none bg-white text-[15px] font-semibold text-[#16181d] outline-none placeholder:text-[#8a9089] placeholder:font-medium"
                   type="number"
                   min="0"
                   step="0.01"
@@ -287,9 +300,9 @@ export default function PaymentForm({
               </div>
             </div>
 
-            <div className="pp-note-field">
+            <div className="mt-4">
               <input
-                className="pp-note-input"
+                className="w-full py-[13px] px-[18px] rounded-full border-[1.5px] border-[#e9ebe9] bg-white text-sm text-[#16181d] outline-none focus:border-[#22c55e]"
                 type="text"
                 placeholder="Add a note (optional)"
                 value={note}
@@ -298,32 +311,45 @@ export default function PaymentForm({
               />
             </div>
 
-            {error && <p className="pp-error">{error}</p>}
+            {error && (
+              <p className="text-[#dc2626] text-[13px] mt-2.5 text-center">
+                {error}
+              </p>
+            )}
 
-            <button className="pp-pay-btn" onClick={handlePay} disabled={loading}>
+            <button
+              className="w-full mt-[18px] py-[17px] border-none rounded-full bg-gradient-to-br from-[#22c55e] to-[#16a34a] text-white text-base font-bold cursor-pointer flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
+              onClick={handlePay}
+              disabled={loading}
+            >
               {loading ? (
                 "Creating invoice..."
               ) : (
-                <><Lock size={14}/> Pay Now →</>
+                <>
+                  <Lock size={14} /> Pay Now →
+                </>
               )}
             </button>
 
-            <div className="pp-footer">
-              <LoaderCircle size={14}/> Powered by <strong>CashApp</strong>
+            <div className="flex items-center justify-center gap-1.5 mt-5 text-[12.5px] text-[#9aa19a]">
+              <LoaderCircle size={14} /> Powered by{" "}
+              <strong className="text-[#16181d]">Lightning</strong>
             </div>
           </>
         )}
 
         {invoiceData && (
-          <div className="pp-invoice-card">
-            <div className="amount-summary">
-              <div className="usd">${invoiceData.amountUSD.toFixed(2)}</div>
-              <div className="sats">
+          <div className="bg-white border border-[#e9ebe9] rounded-[18px] px-5 py-6 mt-[18px] text-center">
+            <div className="mb-4">
+              <div className="text-[28px] font-bold mb-0.5">
+                ${invoiceData.amountUSD.toFixed(2)}
+              </div>
+              <div className="text-sm text-gray-500">
                 {invoiceData.amountSats.toLocaleString()} sats
               </div>
             </div>
 
-            <div className="qr-wrap">
+            <div className="flex justify-center p-4 bg-white border-[1.5px] border-gray-200 rounded-2xl mb-4">
               <QRCodeSVG
                 value={invoiceData.invoice.toUpperCase()}
                 size={220}
@@ -331,17 +357,22 @@ export default function PaymentForm({
               />
             </div>
 
-            <div className="invoice-box">
-              <span className="invoice-text">{invoiceData.invoice}</span>
-              <button className="copy-btn" onClick={handleCopy}>
+            <div className="flex items-center gap-2 bg-gray-50 border-[1.5px] border-gray-200 rounded-xl px-3 py-2.5 mb-4">
+              <span className="flex-1 font-mono text-[11px] text-gray-700 overflow-hidden text-ellipsis whitespace-nowrap text-left">
+                {invoiceData.invoice}
+              </span>
+              <button
+                className="flex-shrink-0 px-3.5 py-2 rounded-lg border-none bg-[#16181d] text-white text-[13px] font-semibold cursor-pointer hover:bg-[#2b2f38]"
+                onClick={handleCopy}
+              >
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
 
-            <div className="status-text">
+            <div className="text-sm font-semibold text-gray-500 flex items-center justify-center gap-2">
               {status === "pending" && (
                 <>
-                  <span className="spinner" />
+                  <span className="w-3.5 h-3.5 border-2 border-gray-200 border-t-[#f7931a] rounded-full animate-spin" />
                   Waiting for payment...
                 </>
               )}

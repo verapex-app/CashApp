@@ -9,18 +9,27 @@ export default function PaymentSuccessPage({
   const amount = searchParams?.amount;
 
   return (
-    <div className="page">
-      <div className="card">
-        <div className="result-icon">✅</div>
-        <h1 className="result-title">Payment received. Thank you!</h1>
+    <div className="min-h-screen flex items-center justify-center p-6">
+      <div className="w-full max-w-[420px] bg-white text-[#16181d] rounded-[20px] px-7 py-8 shadow-[0_10px_40px_rgba(16,24,20,0.08)]">
+        <div className="text-5xl text-center mb-3">✅</div>
+        <h1 className="text-xl font-bold text-center mb-2">
+          Payment received. Thank you!
+        </h1>
         {username && (
-          <p className="result-detail">Paid to <strong>{username}</strong></p>
+          <p className="text-sm text-gray-500 text-center mb-1">
+            Paid to <strong>{username}</strong>
+          </p>
         )}
         {amount && (
-          <p className="result-detail">Amount: ${Number(amount).toFixed(2)}</p>
+          <p className="text-sm text-gray-500 text-center mb-1">
+            Amount: ${Number(amount).toFixed(2)}
+          </p>
         )}
         {username && (
-          <Link className="back-link" href={`/${username}`}>
+          <Link
+            className="inline-block mt-4 text-[13px] text-gray-500 no-underline hover:text-[#16181d]"
+            href={`/${username}`}
+          >
             ← Back to payment page
           </Link>
         )}
